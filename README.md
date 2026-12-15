@@ -16,10 +16,10 @@
 
 <p align="center"><b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a></p>
 
-BeamEdge is an integrated acoustic beamforming and recognition platform built around a **16-channel microphone array**, an **XC7A100T (Artix-7) FPGA** for hardware beamforming and an **RK3568 (ARM64)** SoC that estimates the spatial covariance, adapts the beamforming weights, runs **RKNN NPU** fault inference and serves clients over a single TCP port. It is designed for acoustic fault localization and recognition applications including under-vehicle inspection.
+BeamEdge is an integrated acoustic beamforming and recognition platform built around a **16-channel microphone array**, an **XC7A100T (Artix-7) FPGA** for hardware beamforming and an **RK3568 (ARM64)** SoC that estimates the spatial covariance, adapts the beamforming weights, runs **RKNN NPU** fault inference and serves clients over a single TCP port. It is designed for acoustic fault localization and recognition applications.
 
 > [!NOTE]
-> Under-vehicle inspection is one application scenario; the same hardware and software stack can be used for other acoustic array localization and recognition tasks.
+> BeamEdge is designed as a general-purpose acoustic beamforming and recognition platform for different array deployment scenarios.
 
 > [!TIP]
 > Start with the [Hardware Manual](./docs/hardware_manual.md) and [FPGA Guide](./docs/fpga_guide.md) before bringing up the board.
