@@ -4,12 +4,12 @@
 
 <a href="./fpga_guide.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
-本文档说明 `FPGA` 的 `JTAG` 连接, `VIVADO` 开发流程, 设计框图与工程辅助资源. RTL 源码见 [vuprs-fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git).
+本文档说明 `FPGA` 的 `JTAG` 连接, `VIVADO` 开发流程, 设计框图与工程辅助资源. RTL 源码见 [beamedge-fpga](https://github.com/ShixuanLiu9527/beamedge-fpga.git).
 
 ## 1. 通过 `VIVADO` 连接 `FPGA`
 
 使用 `TYPE-C` 转 `USB` 线连接板子的 `TYPE-C FPGA JTAG` 口和主机任意 `USB` 口, `VIVADO` 即可识别设备.  
-板子使用的是 `FT2232` 的 `USB-JTAG` 方案, 因此在使用前需要配置 `FT2232` 的 `EEPROM`, 请使用 [vuprs-fpga/jtag/FIDI_EEPROM_Download_Tool](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag/FIDI_EEPROM_Download_Tool) 下的工具进行配置 (使用说明见 [jtag README](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/jtag/README.md)).
+板子使用的是 `FT2232` 的 `USB-JTAG` 方案, 因此在使用前需要配置 `FT2232` 的 `EEPROM`, 请使用 [beamedge-fpga/jtag/FIDI_EEPROM_Download_Tool](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/jtag/FIDI_EEPROM_Download_Tool) 下的工具进行配置 (使用说明见 [jtag README](https://github.com/ShixuanLiu9527/beamedge-fpga/blob/main/jtag/README.md)).
 
 ## 2. `FPGA` 开发通用流程
 
@@ -59,9 +59,9 @@
 
 | 资源 | 说明 |
 | :--- | :--- |
-| [vuprs-fpga/constrs](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/constrs) | `VIVADO` 约束文件 (`timing.xdc`, `vuprs_main.xdc`) |
-| [vuprs_ddr3_pinout.ucf](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/constrs/vuprs_ddr3_pinout.ucf) | `DDR3` 固定引脚配置 |
-| [vuprs-fpga/jtag](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag) | `FT2232` `EEPROM` 配置工具与 `bin` 文件 |
+| [beamedge-fpga/constrs](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/constrs) | `VIVADO` 约束文件 (`timing.xdc`, `beamedge_main.xdc`) |
+| [beamedge_ddr3_pinout.ucf](https://github.com/ShixuanLiu9527/beamedge-fpga/blob/main/constrs/beamedge_ddr3_pinout.ucf) | `DDR3` 固定引脚配置 |
+| [beamedge-fpga/jtag](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/jtag) | `FT2232` `EEPROM` 配置工具与 `bin` 文件 |
 
 ---
 

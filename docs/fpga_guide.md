@@ -4,12 +4,12 @@
 
 <b>English</b> &nbsp;|&nbsp; <a href="./fpga_guide_cn.md">简体中文</a>
 
-This document describes the `FPGA`'s `JTAG` connection, the `VIVADO` development flow, the design block diagrams and project supporting resources. RTL source code is available at [vuprs-fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git).
+This document describes the `FPGA`'s `JTAG` connection, the `VIVADO` development flow, the design block diagrams and project supporting resources. RTL source code is available at [beamedge-fpga](https://github.com/ShixuanLiu9527/beamedge-fpga.git).
 
 ## 1. Connecting to the `FPGA` via `VIVADO`
 
 Use a `TYPE-C` to `USB` cable to connect the board's `TYPE-C FPGA JTAG` port to any `USB` port on the host, and `VIVADO` will recognize the device.  
-The board uses the `FT2232` `USB-JTAG` solution, so the `FT2232` `EEPROM` must be configured before use. Please use the tool under [vuprs-fpga/jtag/FIDI_EEPROM_Download_Tool](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag/FIDI_EEPROM_Download_Tool) for configuration (see the [jtag README](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/jtag/README.md) for usage instructions).
+The board uses the `FT2232` `USB-JTAG` solution, so the `FT2232` `EEPROM` must be configured before use. Please use the tool under [beamedge-fpga/jtag/FIDI_EEPROM_Download_Tool](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/jtag/FIDI_EEPROM_Download_Tool) for configuration (see the [jtag README](https://github.com/ShixuanLiu9527/beamedge-fpga/blob/main/jtag/README.md) for usage instructions).
 
 ## 2. General `FPGA` Development Flow
 
@@ -59,9 +59,9 @@ The `FPGA` hardware design flow is the same as that of all other vendors and onl
 
 | Resource | Description |
 | :--- | :--- |
-| [vuprs-fpga/constrs](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/constrs) | `VIVADO` constraint files (`timing.xdc`, `vuprs_main.xdc`) |
-| [vuprs_ddr3_pinout.ucf](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/constrs/vuprs_ddr3_pinout.ucf) | `DDR3` fixed pin assignments |
-| [vuprs-fpga/jtag](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag) | `FT2232` `EEPROM` configuration tool and `bin` files |
+| [beamedge-fpga/constrs](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/constrs) | `VIVADO` constraint files (`timing.xdc`, `beamedge_main.xdc`) |
+| [beamedge_ddr3_pinout.ucf](https://github.com/ShixuanLiu9527/beamedge-fpga/blob/main/constrs/beamedge_ddr3_pinout.ucf) | `DDR3` fixed pin assignments |
+| [beamedge-fpga/jtag](https://github.com/ShixuanLiu9527/beamedge-fpga/tree/main/jtag) | `FT2232` `EEPROM` configuration tool and `bin` files |
 
 ---
 

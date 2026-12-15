@@ -4,7 +4,7 @@
 
 <b>English</b> &nbsp;|&nbsp; <a href="./hardware_manual_cn.md">简体中文</a>
 
-This document summarizes the hardware resources, communication and debug interfaces, and ADC analog signal input pin definitions of the VUPRS heterogeneous high-speed data processing module.
+This document summarizes the hardware resources, communication and debug interfaces, and ADC analog signal input pin definitions of the BeamEdge heterogeneous high-speed data processing module.
 
 ## 1. Module Hardware Resources
 
@@ -114,9 +114,9 @@ This `PCIe x8` connector has `2` columns with `49` pins each. In the hardware de
 
 ## 2. Hardware Design Documents
 
-- [Schematic - Heterogeneous High-Speed Data Processing Module](./VUPRS-Schematic.pdf)
-- [PCB Drawings - Heterogeneous High-Speed Data Processing Module](./VUPRS-PCB.pdf)
-- [Schematic - Microphone Array Module](./VUPRS-Mic-Array.pdf)
+- [Schematic - Heterogeneous High-Speed Data Processing Module](./BeamEdge-Schematic.pdf)
+- [PCB Drawings - Heterogeneous High-Speed Data Processing Module](./BeamEdge-PCB.pdf)
+- [Schematic - Microphone Array Module](./BeamEdge-Mic-Array.pdf)
 
 ---
 
