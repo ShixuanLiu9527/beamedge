@@ -18,7 +18,7 @@
 
 <p align="center"><a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b></p>
 
-BeamEdge 是声学波束形成与识别一体化平台, 由 16 路麦克风阵列采集声学信号, **XC7A100T (Artix-7) FPGA** 负责确定性的采集, 预延迟与硬件波束形成, **RK3568 (ARM64)** 负责空间协方差估计与权重自适应, 运行 **RKNN NPU** 故障推理, 并通过单端口 TCP 服务对外提供数据. 平台面向声学故障定位与识别应用.
+BeamEdge 是声学波束形成与识别一体化平台, 围绕 **16 路麦克风阵列**, 由 **XC7A100T (Artix-7) FPGA** 负责硬件波束形成, **RK3568 (ARM64)** SoC 负责估计空间协方差, 自适应调整波束形成权重, 运行 **RKNN NPU** 故障推理, 并通过单个 TCP 端口向客户端提供服务. 平台面向声学故障定位与识别应用.
 
 > [!NOTE]
 > BeamEdge 是通用声学波束形成与识别平台, 可适配不同的阵列部署场景.
@@ -27,31 +27,28 @@ BeamEdge 是声学波束形成与识别一体化平台, 由 16 路麦克风阵�
 > 板卡首次上电前, 建议先阅读 [硬件手册](./hardware_manual_cn.md) 与 [FPGA 使用手册](./fpga_guide_cn.md).
 
 - **异构平台** - RK3568 (ARM64) + XC7A100T (Artix-7) + AD7606 双通道 ADC (16 bit).
-- **声学定位** - FPGA 硬件波束形成, 支持 FPGA-ARM 混合波束形成架构.
-- **自适应波束形成** - ARM 侧估计空间协方差, 支持 MVDR / DCRCB 自适应权重 (以及 CBF), 量化后写入 FPGA FIR 滤波器组.
+- **自适应波束形成** - ARM 侧空间协方差估计与波束形成权重自适应.
 - **故障识别** - 特征提取, RKNN NPU 推理.
 - **高速互联** - FPGA 与 ARM 之间采用 PCIe 2.0 XDMA.
-- **网络服务** - 单端口 TCP, 提供控制命令与二进制数据.
-
-## 系统架构
+- **网络服务** - 单个 TCP 端口, 同时承载控制命令与二进制数据.
 
 <div align="center">
-  <img src="images/structure.png" alt="BeamEdge 系统架构" width="1000" />
+  <img src="images/structure.png" alt="BeamEdge 系统架构" width="800" />
   <br/>
   <em>系统架构</em>
 </div>
 
-- **FPGA 侧** ([beamedge-fpga](https://github.com/ShixuanLiu9527/beamedge-fpga.git)) - 负责多通道数据采集与硬件波束形成链路.
-- **ARM 侧** ([beamedge-server](https://github.com/ShixuanLiu9527/beamedge-server.git)) - 通过 XDMA 与 FPGA 高速交互, 完成波束形成, FIR 滤波 (FFTW3), 故障检测 (RKNN NPU), 并通过 TCP 服务器对外提供命令与数据服务.
-- **客户端** ([beamedge-client](https://github.com/ShixuanLiu9527/beamedge-client.git)) - Qt 6 桌面客户端, 支持控制, BF 波形实时显示, 扫描热力图与录制回放.
+- **FPGA 侧** - 多通道数据采集与硬件波束形成链路.
+- **ARM 侧** - XDMA 寄存器与数据流访问, 波束形成自适应, FIR 滤波 (FFTW3), 故障检测 (RKNN NPU) 与 TCP 服务.
+- **客户端** - Qt 6 桌面客户端, 支持控制, BF 波形实时显示, 扫描热力图, 录制与回放.
 
 ## 代码仓库
 
-| 仓库 | 职责 | 运行平台 |
+| 仓库 | 职责 | 平台 |
 | :--- | :--- | :--- |
-| [beamedge](https://github.com/ShixuanLiu9527/beamedge.git) | 项目主页: 硬件设计文档与板卡使用手册 | - |
-| [beamedge&#8209;server](https://github.com/ShixuanLiu9527/beamedge-server.git) | 板端服务器: 采集控制, 信号处理, 故障识别与 TCP 服务 | `RK3568`&nbsp;(`ARM64`) |
-| [beamedge&#8209;fpga](https://github.com/ShixuanLiu9527/beamedge-fpga.git) | FPGA 工程与逻辑设计: 采集, 预延迟, 波束形成与 FIR 滤波器组 | `XC7A100T`&nbsp;(Artix&#8209;7) |
+| 本仓库 | 项目主页: 硬件文档与板卡使用手册 | - |
+| [beamedge&#8209;server](https://github.com/ShixuanLiu9527/beamedge-server.git) | 板端服务器: 采集控制, 信号处理, 故障识别与 TCP 服务 | RK3568&nbsp;(ARM64) |
+| [beamedge&#8209;fpga](https://github.com/ShixuanLiu9527/beamedge-fpga.git) | FPGA RTL: 采集, 预延迟, 波束形成与 FIR 滤波器组 | XC7A100T&nbsp;(Artix&#8209;7) |
 | [beamedge&#8209;client](https://github.com/ShixuanLiu9527/beamedge-client.git) | 桌面客户端: 控制, BF/扫描实时显示, 录制与回放 | Windows&nbsp;(Qt&nbsp;6) |
 
 ## 文档
@@ -67,21 +64,27 @@ BeamEdge 是声学波束形成与识别一体化平台, 由 16 路麦克风阵�
 
 ## 硬件
 
+- **异构高速数据处理模块**
+  - 设计文件: [电路原理图](./BeamEdge-Schematic.pdf) · [PCB 图纸](./BeamEdge-PCB.pdf) · [麦克风阵列](./BeamEdge-Mic-Array.pdf)
+
 <div align="center">
   <img src="images/board.png" alt="异构高速数据处理模块 PCB 贴片图" width="44%" />
   <img src="images/pcb.png" alt="异构高速数据处理模块 PCB 布局图" width="44%" />
-  <br/>
-  <em>异构高速数据处理模块: PCB 贴片图 (左) 与 PCB 布局图 (右)</em>
 </div>
+<p align="center">PCB 贴片图 (左) 与布局图 (右)</p>
+<p align="center">
+  <img src="images/mic_arr.png" alt="麦克风阵列" width="44%" />
+</p>
+<p align="center">麦克风阵列</p>
+
+- **BeamEdge 桌面客户端**
+  - 软件下载见 [BeamEdge 客户端发布页](https://github.com/ShixuanLiu9527/beamedge-client/releases).
 
 <div align="center">
-  <img src="images/real_bf.png" alt="BeamEdge 上位机 BF 波形与时间段选择" width="44%" />
-  <img src="images/real_scan.png" alt="BeamEdge 上位机空间扫描热力图" width="44%" />
-  <br/>
-  <em>BeamEdge 上位机: BF 波形与时间段选择 (左) 和空间扫描热力图 (右)</em>
+  <img src="images/real_bf.png" alt="BeamEdge 客户端 BF 波形与时间段选择" width="44%" />
+  <img src="images/real_scan.png" alt="BeamEdge 客户端空间扫描热力图" width="44%" />
 </div>
-
-设计文件: [电路原理图](./BeamEdge-Schematic.pdf) · [PCB 图纸](./BeamEdge-PCB.pdf) · [麦克风阵列](./BeamEdge-Mic-Array.pdf)
+<p align="center">BF 波形与时间段选择 (左) 和空间扫描热力图 (右)</p>
 
 ---
 
