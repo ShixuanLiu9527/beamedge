@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="54.875 54.875 146.25 146.25">
   <defs>
-    <linearGradient id="gold-silver-bronze" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F0DC8A"/>
-      <stop offset="8%" stop-color="#DDBB4E"/>
-      <stop offset="16%" stop-color="#D4AF37"/>
-      <stop offset="26%" stop-color="#C2A44A"/>
-      <stop offset="36%" stop-color="#CFCFCF"/>
-      <stop offset="50%" stop-color="#C0C0C0"/>
-      <stop offset="64%" stop-color="#A9A9A9"/>
+    <linearGradient id="gold-silver-bronze" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8D8D8"/>
+      <stop offset="14%" stop-color="#C0C0C0"/>
+      <stop offset="26%" stop-color="#A9A9A9"/>
+      <stop offset="36%" stop-color="#C2A44A"/>
+      <stop offset="44%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#E3C75A"/>
+      <stop offset="56%" stop-color="#D4AF37"/>
+      <stop offset="64%" stop-color="#C2A44A"/>
       <stop offset="74%" stop-color="#B78350"/>
       <stop offset="84%" stop-color="#CD7F32"/>
       <stop offset="100%" stop-color="#8B5A2B"/>
