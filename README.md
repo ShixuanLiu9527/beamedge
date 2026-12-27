@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo_darkgray.svg" alt="BeamEdge logo" width="120" height="120" />
+  <img src="docs/images/logo.svg" alt="BeamEdge logo" width="120" height="120" />
 </p>
 
 <h1 align="center">BeamEdge</h1>
